@@ -155,7 +155,23 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //
             // Copy the previous implementation here, and remove all the optional binding.
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            let avatarBackgroundColor: Color?
+            switch user.avatar {
+                case .some(let avatarUnwrapped):
+                    avatarBackgroundColor = avatarUnwrapped.style.backgroundColor
+                case .none:
+                    avatarBackgroundColor = nil
+            }
+            
+            let result: Color?
+            switch avatarBackgroundColor {
+                case .some(let avatarBackgroundColorUnwrapped):
+                    result = avatarBackgroundColorUnwrapped
+                case .none:
+                    result = appTheme.backgroundColor
+            }
+            
+            return result
 
             // (You’re remembering to rerun the tests after each step, right?)
         },
