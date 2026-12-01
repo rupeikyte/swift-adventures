@@ -170,7 +170,7 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
                 case .none:
                     result = appTheme.backgroundColor
             }
-            
+
             return result
 
             // (You’re remembering to rerun the tests after each step, right?)
@@ -184,8 +184,25 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             // say .none instead of Optional.none if Swift can already infer that it’s an Optional
             // from context, but for this exercise, we’re spelling everything out in full!)
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
-        },
+            let avatarBackgroundColor: Optional<Color>
+            switch user.avatar {
+                case .some(let avatarUnwrapped):
+                    avatarBackgroundColor = avatarUnwrapped.style.backgroundColor
+                case .none:
+                    avatarBackgroundColor = Optional.none
+            }
+            
+            let result: Optional<Color>
+            switch avatarBackgroundColor {
+                case .some(let avatarBackgroundColorUnwrapped):
+                    result = avatarBackgroundColorUnwrapped
+                case .none:
+                    result = appTheme.backgroundColor
+            }
+            
+            return result        
+            
+            },
 
         "Step 5: Make implicit optional wrapping explicit": {
             // If you use an expression x of type T in a context that expects Optional<T>, you do
