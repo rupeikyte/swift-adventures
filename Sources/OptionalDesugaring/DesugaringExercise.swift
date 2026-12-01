@@ -59,8 +59,7 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             let result: Color?
             if let avatarBackgroundColorUnwrapped = avatarBackgroundColor {
                 result = avatarBackgroundColorUnwrapped
-            } 
-            else {
+            } else {
                 result = appTheme.backgroundColor
             }
             return result
@@ -111,12 +110,17 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //     –––––––––––––––––––––––
             //     return secondVariable
 
-            let avatarBackgroundColor = user.avatar?.style.backgroundColor
+            let avatarBackgroundColor: Color?
+            if let avatarUnwrapped = user.avatar {
+                avatarBackgroundColor = avatarUnwrapped.style.backgroundColor
+            } else {
+                avatarBackgroundColor = nil
+            }
+            
             let result: Color?
-            if let avatarBackgroundColorOpen = avatarBackgroundColor {
-                result = avatarBackgroundColorOpen
-            } 
-            else {
+            if let avatarBackgroundColorUnwrapped = avatarBackgroundColor {
+                result = avatarBackgroundColorUnwrapped
+            } else {
                 result = appTheme.backgroundColor
             }
             return result 
