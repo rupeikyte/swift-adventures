@@ -230,8 +230,24 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //
             // Copy the previous implementation here and remove Swift’s automatic Optional wrapping.
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
-        },
+            let avatarBackgroundColor: Optional<Color>
+            switch user.avatar {
+                case .some(let avatarUnwrapped):
+                    avatarBackgroundColor = avatarUnwrapped.style.backgroundColor
+                case .none:
+                    avatarBackgroundColor = Optional.none
+            }
+            
+            let result: Optional<Color>
+            switch avatarBackgroundColor {
+                case .some(let avatarBackgroundColorUnwrapped):
+                    result = Optional.some(avatarBackgroundColorUnwrapped)
+                case .none:
+                    result = appTheme.backgroundColor
+            }
+            
+            return result          
+            },
 
         "Step 6: Verify desugaring using FakeOptional": { try { () -> FakeOptional<Color> in  // 🚨 DO NOT MODIFY THIS LINE! It ensures that you are returning a FakeOptional.
             // Finally, a correctness check. This project declares an enum type named FakeOptional
@@ -253,7 +269,23 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //
             // After doing this, your code should still compile and all the tests should still pass.
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            let avatarBackgroundColor: FakeOptional<Color>
+            switch user.avatar.fakeOptional {
+                case .some(let avatarUnwrapped):
+                    avatarBackgroundColor = avatarUnwrapped.style.backgroundColor.fakeOptional
+                case .none:
+                    avatarBackgroundColor = FakeOptional.none
+            }
+            
+            let result: FakeOptional<Color>
+            switch avatarBackgroundColor {
+                case .some(let avatarBackgroundColorUnwrapped):
+                    result = FakeOptional.some(avatarBackgroundColorUnwrapped)
+                case .none:
+                    result = appTheme.backgroundColor.fakeOptional
+            }
+            
+            return result     
 
             // Run the tests one more time, and make sure it says:
             //
