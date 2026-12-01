@@ -55,8 +55,15 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             // once.) You can achieve this by creating multiple intermediate variables, just like
             // `x` in the example above.
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
-
+            let avatarBackgroundColor = user.avatar?.style.backgroundColor
+            let result: Color?
+            if let avatarBackgroundColorUnwrapped = avatarBackgroundColor {
+                result = avatarBackgroundColorUnwrapped
+            } 
+            else {
+                result = appTheme.backgroundColor
+            }
+            return result
             // Remember to run the tests when you have completed each step!
         },
 
@@ -104,8 +111,15 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //     –––––––––––––––––––––––
             //     return secondVariable
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
-
+            let avatarBackgroundColor = user.avatar?.style.backgroundColor
+            let result: Color?
+            if let avatarBackgroundColorOpen = avatarBackgroundColor {
+                result = avatarBackgroundColorOpen
+            } 
+            else {
+                result = appTheme.backgroundColor
+            }
+            return result 
             // (You may find that this step is tricky to unpuzzle. The solution is not so terrible,
             // but it’s easy to get tangled up looking for it! For the problems students most
             // commonly encounter on this step, the solution is to take a step back, reread the
